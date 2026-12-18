@@ -98,7 +98,7 @@ function solveInequality(){
  const D=b*b-4*a*c;
  if(D<0){o.textContent=ok(a)?'المقدار له إشارة أ في كل الأعداد الحقيقية؛ إذن الحل هو مجموعة الأعداد الحقيقية.':'المقدار له إشارة أ في كل الأعداد الحقيقية؛ إذن لا يوجد حل.';return}
  const r1=(-b-Math.sqrt(Math.max(0,D)))/(2*a),r2=(-b+Math.sqrt(Math.max(0,D)))/(2*a),lo=Math.min(r1,r2),hi=Math.max(r1,r2);
- if(Math.abs(D)<1e-10){const include=inclusive?'والجذر مشمول':'والجذر غير مشمول';o.textContent='جذر مكرر س = '+lo+'. '+(ok(a)?'المقدار غير سالب خارج الجذر وعنده.':'المقدار غير موجب خارج الجذر وعنده.')+' '+(ok(a)?(positive?'الحل جميع الأعداد الحقيقية':'الحل '+(inclusive?'':'')+'{'+lo+'} فقط'):(positive?'لا يوجد حل':'الحل جميع الأعداد الحقيقية'))+'؛ '+include+'.';return}
+ if(Math.abs(D)<1e-10){let all,except,only,none;if(a>0){all=sign==='ge';except=sign==='gt';only=sign==='le';none=sign==='lt'}else{all=sign==='le';except=sign==='lt';only=sign==='ge';none=sign==='gt'}o.textContent='جذر مكرر س = '+lo+'\\nمجموعة الحل: '+(all?'ح':except?'ح \\ { '+lo+' }':only?'{ '+lo+' }':'∅');return}
  const leftOK=ok(test(lo-1)),midOK=ok(test((lo+hi)/2)),rightOK=ok(test(hi+1)),L=inclusive?'[':'(',R=inclusive?']':')';
  let parts=[];if(leftOK)parts.push(' (−∞ ، '+lo+(inclusive?']':')'));if(midOK)parts.push(L+lo+' ، '+hi+R);if(rightOK)parts.push(' ('+hi+' ، +∞)');
  if(inclusive){if(ok(test(lo)))parts.push('{'+lo+'}');if(ok(test(hi)))parts.push('{'+hi+'}')}
