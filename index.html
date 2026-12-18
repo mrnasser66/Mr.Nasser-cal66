@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1424;color:#eef5ff;font:16px Tahoma,Arial}header{padding:22px 5%;background:#12243a;border-bottom:1px solid #34506d}h1{margin:0;color:#43ddd0}small,.hint{color:#a9bdd3}.wrap{max-width:1100px;margin:auto;padding:18px}.tabs,.row,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button{background:#1c3651;border:1px solid #3c5874;color:white;border-radius:9px;padding:11px 14px;cursor:pointer}button.active,button:hover{border-color:#43ddd0;color:#43ddd0}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:#14253b;border:1px solid #34506d;border-radius:15px;padding:16px}.screen,.out{background:#07101d;border:1px solid #34506d;border-radius:10px;padding:14px;margin:10px 0;direction:ltr;text-align:left;overflow-wrap:anywhere}.screen input{background:transparent;border:0;color:#43ddd0;font-size:22px}.out{color:#ffd166;min-height:44px}input,textarea,select{width:100%;background:#081525;color:white;border:1px solid #3c5874;border-radius:8px;padding:11px;font-size:16px}textarea{min-height:70px;direction:ltr;text-align:left}label{display:block;color:#a9bdd3;font-size:13px;margin:9px 0 5px}.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.keys button{padding:13px 2px}.eq{background:#087e83}#plot{height:400px;background:white;border-radius:10px}.foot{text-align:center;color:#a9bdd3;padding:22px;font-size:12px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
 </style><body><header><h1>Mr.Nasser Scientific Calculator</h1><small>حاسبة علمية متقدمة مستوحاة من CASIO fx-991</small></header><main class="wrap">
-<nav class="tabs"><button class="active" data-p="calc">الحاسبة العلمية</button><button data-p="diff">الاشتقاق</button><button data-p="int">التكامل</button><button data-p="lim">النهايات</button><button data-p="graph">رسم الدوال</button><button data-p="mat">المصفوفات</button><button data-p="equations">حل المعادلات</button><button data-p="vectors">المتجهات</button><button data-p="complex">الأعداد المركبة</button></nav>
+<nav class="tabs"><button class="active" data-p="calc">الحاسبة العلمية</button><button data-p="diff">الاشتقاق</button><button data-p="int">التكامل</button><button data-p="lim">النهايات</button><button data-p="graph">رسم الدوال</button><button data-p="mat">المصفوفات</button><button data-p="equations">حل المعادلات</button><button data-p="vectors">المتجهات</button><button data-p="complex">الأعداد المركبة</button><button data-p="inequalities">المتباينات</button><button data-p="unity">جذور الوحدة</button><button data-p="study">دراسة الدالة</button></nav>
 <section id="calc" class="page active"><div class="grid"><div class="card"><h3>الحساب العلمي</h3><div class="screen"><input id="expr" value="sin(pi/4)^2+cos(pi/4)^2"><div id="res">1</div></div><div class="keys"><button data-k="sin(" class="">sin(</button><button data-k="cos(" class="">cos(</button><button data-k="tan(" class="">tan(</button><button data-k="log(" class="">log(</button><button data-k="sqrt(" class="">√</button><button data-k="asin(" class="">asin(</button><button data-k="acos(" class="">acos(</button><button data-k="atan(" class="">atan(</button><button data-k="ln(" class="">ln(</button><button data-k="^" class="">xʸ</button><button data-k="7" class="">7</button><button data-k="8" class="">8</button><button data-k="9" class="">9</button><button data-k="/" class="">÷</button><button data-k="(" class="">(</button><button data-k="4" class="">4</button><button data-k="5" class="">5</button><button data-k="6" class="">6</button><button data-k="*" class="">×</button><button data-k=")" class="">)</button><button data-k="1" class="">1</button><button data-k="2" class="">2</button><button data-k="3" class="">3</button><button data-k="-" class="">-</button><button data-k="pi" class="">π</button><button data-k="0" class="">0</button><button data-k="." class="">.</button><button data-k="Ans" class="">Ans</button><button data-k="+" class="">+</button><button data-k="e" class="">e</button><button data-k="!" class="">!</button><button data-k="abs(" class="">abs(</button><button data-k="exp(" class="">exp(</button><button data-k="DEL" class="">⌫</button><button data-k="AC" class="">AC</button><button data-k="DEG" class="">DEG</button><button data-k="RAD" class="">RAD</button><button data-k="=" class="eq">احسب</button></div></div><div class="card"><h3>ملاحظات</h3><p class="hint">استخدم x للمتغير و pi للعدد π. اختر DEG أو RAD للزوايا. تشمل العمليات الكسور والأسس والجذور واللوغاريتمات والدوال المثلثية.</p><div class="out" id="msg">جاهز</div></div></div></section>
 <section id="diff" class="page"><div class="grid"><div class="card"><h3>الاشتقاق العام</h3><label>الدالة</label><textarea id="df">x^3+2*x^2-5*x+1</textarea><label>رتبة الاشتقاق</label><select id="ord"><option>1</option><option>2</option><option>3</option><option>4</option></select><button onclick="differentiate()">اشتقاق</button><div class="out" id="dout">—</div></div><div class="card"><h3>المشتقة عند نقطة</h3><textarea id="df2">x^2+3*x</textarea><label>قيمة x</label><input id="xat" value="2"><button onclick="dpoint()">احسب</button><div class="out" id="dpout">—</div></div></div></section>
 <section id="int" class="page"><div class="grid"><div class="card"><h3>التكامل غير المحدد</h3><textarea id="fint">3*x^2+2*x+1</textarea><button onclick="indef()">أوجد التكامل</button><div class="out" id="iout">—</div></div><div class="card"><h3>التكامل المحدد</h3><textarea id="fdef">x^2</textarea><div class="row"><div><label>الحد السفلي</label><input id="a" value="0"></div><div><label>الحد العلوي</label><input id="b" value="3"></div></div><button onclick="defint()">احسب</button><div class="out" id="idout">—</div><p class="hint">الحساب المحدد عددي بطريقة سمبسون.</p></div></div></section>
@@ -25,6 +25,15 @@
 <div class="row"><div><label>الجزء الحقيقي للعدد الثاني</label><input id="zc" type="number" value="1" step="any"></div><div><label>الجزء التخيلي للعدد الثاني</label><input id="zd" type="number" value="-1" step="any"></div></div>
 <button onclick="complexCalc()">احسب العمليات والتحويلات</button><div class="out" id="zout">—</div></div>
 <div class="card"><h3>معلومات العدد المركب</h3><p class="hint">الصورة الجبرية: ز = أ + ب ت.</p><p class="hint">المقياس: |ز| = √(أ² + ب²).</p><p class="hint">السعة: θ = ظا⁻¹(ب ÷ أ)، مع مراعاة الربع الصحيح.</p><p class="hint">الصورة المثلثية: ز = |ز| (جتا θ + ت جا θ).</p></div></div></section>
+
+<section id="inequalities" class="page"><div class="grid">
+<div class="card"><h3>حل متباينة تربيعية</h3><p class="hint">أدخل معاملات: أ س² + ب س + ج، ثم اختر نوع المتباينة.</p>
+<label>أ</label><input id="ia" type="number" value="1" step="any"><label>ب</label><input id="ib" type="number" value="-5" step="any"><label>ج</label><input id="ic" type="number" value="6" step="any">
+<label>علامة المتباينة</label><select id="isign"><option value="gt">أ س² + ب س + ج &gt; ٠</option><option value="ge">أ س² + ب س + ج ≥ ٠</option><option value="lt">أ س² + ب س + ج &lt; ٠</option><option value="le">أ س² + ب س + ج ≤ ٠</option></select>
+<button onclick="solveInequality()">حل المتباينة</button><div class="out" id="iineqout">—</div></div>
+<div class="card"><h3>ملاحظة</h3><p class="hint">يُحدد الحل من جذور المقدار وإشارته في الفترات الفاصلة بينها. في حالة عدم وجود جذور حقيقية تُفحص إشارة المقدار كله.</p></div></div></section>
+<section id="unity" class="page"><div class="card"><h3>الجذور التكعيبية للواحد الصحيح</h3><p class="hint">حل المعادلة ز³ = ١ في مجموعة الأعداد المركبة.</p><button onclick="cubeRoots()">أوجد الجذور</button><div class="out" id="unityout">—</div><p class="hint">الجذور هي: ١ ، −١/٢ + (√٣/٢) ت ، −١/٢ − (√٣/٢) ت.</p></div></section>
+<section id="study" class="page"><div class="grid"><div class="card"><h3>دراسة الدالة عددياً</h3><label>الدالة بدلالة س</label><textarea id="studyf">x^3-3*x</textarea><div class="row"><div><label>بداية المجال</label><input id="studymin" value="-4"></div><div><label>نهاية المجال</label><input id="studymax" value="4"></div></div><button onclick="studyFunction()">حلل الدالة</button><div class="out" id="studyout">—</div></div><div class="card"><h3>ما الذي تعرضه الدراسة؟</h3><p class="hint">تحسب المشتقة رمزياً، ثم تبحث عددياً عن نقاط تغيّر إشارة المشتقة داخل المجال المحدد، وتعرض قيم الدالة عندها. النتائج تقريبية وقد لا تلتقط الجذور المتعددة أو النقاط شديدة التقارب.</p></div></div></section>
 <div class="foot">Mr.Nasser Scientific Calculator · أداة تعليمية</div></main>
 <script>
 let mode='DEG',Ans=0;const $=id=>document.getElementById(id);document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.page,.tabs button').forEach(e=>e.classList.remove('active'));b.classList.add('active');$(b.dataset.p).classList.add('active');if(b.dataset.p==='graph')draw()});
@@ -75,5 +84,54 @@ function complexCalc(){
  let quotient;try{quotient=fmt(math.divide(z,w))}catch(e){quotient='غير معرف لأن المقام يساوي صفراً'}
  $('zout').textContent=['العدد الأول: '+fmt(z),'العدد الثاني: '+fmt(w),'المجموع: '+fmt(math.add(z,w)),'الفرق: '+fmt(math.subtract(z,w)),'حاصل الضرب: '+fmt(math.multiply(z,w)),'حاصل القسمة: '+quotient,'مقياس العدد الأول |ز| = '+r,'سعة العدد الأول = '+theta+'°','الصورة المثلثية للعدد الأول: '+polar].join('\\n');
 }
+
+function solveInequality(){
+ const a=+$('ia').value,b=+$('ib').value,c=+$('ic').value,sign=$('isign').value,o=$('iineqout');
+ if(![a,b,c].every(Number.isFinite)){o.textContent='تحقق من المعاملات.';return}
+ const positive=sign==='gt'||sign==='ge',inclusive=sign==='ge'||sign==='le';
+ const test=x=>a*x*x+b*x+c,ok=y=>positive?(inclusive?y>=-1e-10:y>1e-10):(inclusive?y<=1e-10:y< -1e-10);
+ if(Math.abs(a)<1e-12){
+  if(Math.abs(b)<1e-12){o.textContent=ok(c)?'المتباينة صحيحة لكل عدد حقيقي.':'لا يوجد حل.';return}
+  const root=-c/b,greater=(positive?b>0:b<0);
+  o.textContent='الجذر الحدي س = '+root+'\\nمجموعة الحل: '+(greater?(inclusive?'[':'(')+root+' ، +∞':'−∞ ، '+root+(inclusive?']':')');return;
+ }
+ const D=b*b-4*a*c;
+ if(D<0){o.textContent=ok(a)?'المقدار له إشارة أ في كل الأعداد الحقيقية؛ إذن الحل هو مجموعة الأعداد الحقيقية.':'المقدار له إشارة أ في كل الأعداد الحقيقية؛ إذن لا يوجد حل.';return}
+ const r1=(-b-Math.sqrt(Math.max(0,D)))/(2*a),r2=(-b+Math.sqrt(Math.max(0,D)))/(2*a),lo=Math.min(r1,r2),hi=Math.max(r1,r2);
+ if(Math.abs(D)<1e-10){const include=inclusive?'والجذر مشمول':'والجذر غير مشمول';o.textContent='جذر مكرر س = '+lo+'. '+(ok(a)?'المقدار غير سالب خارج الجذر وعنده.':'المقدار غير موجب خارج الجذر وعنده.')+' '+(ok(a)?(positive?'الحل جميع الأعداد الحقيقية':'الحل '+(inclusive?'':'')+'{'+lo+'} فقط'):(positive?'لا يوجد حل':'الحل جميع الأعداد الحقيقية'))+'؛ '+include+'.';return}
+ const leftOK=ok(test(lo-1)),midOK=ok(test((lo+hi)/2)),rightOK=ok(test(hi+1)),L=inclusive?'[':'(',R=inclusive?']':')';
+ let parts=[];if(leftOK)parts.push(' (−∞ ، '+lo+(inclusive?']':')'));if(midOK)parts.push(L+lo+' ، '+hi+R);if(rightOK)parts.push(' ('+hi+' ، +∞)');
+ if(inclusive){if(ok(test(lo)))parts.push('{'+lo+'}');if(ok(test(hi)))parts.push('{'+hi+'}')}
+ o.textContent='الجذران: '+lo+' ، '+hi+'\\nمجموعة الحل: '+(parts.length?parts.join(' ∪ '):'∅');
+}
+function cubeRoots(){
+ const q=Math.sqrt(3)/2;
+ $('unityout').textContent='ز₁ = ١\\nز₂ = −١/٢ + ('+q+') ت\\nز₃ = −١/٢ − ('+q+') ت\\nمجموع الجذور = ٠ ، وحاصل ضربها = ١.';
+}
+function studyFunction(){
+ const f=$('studyf').value,a=+$('studymin').value,b=+$('studymax').value,o=$('studyout');
+ if(!(Number.isFinite(a)&&Number.isFinite(b)&&a<b)){o.textContent='أدخل مجالاً صحيحاً بحيث البداية أصغر من النهاية.';return}
+ try{
+  const ds=nerdamer.diff(f,'x').toString(),fn=x=>+ev(f,x),df=x=>+ev(ds,x),N=1800,roots=[];
+  let px=a,pv=df(px);
+  for(let i=1;i<=N;i++){
+   const x=a+(b-a)*i/N,v=df(x);
+   if(Number.isFinite(pv)&&Number.isFinite(v)&&pv*v<0){
+    let l=px,h=x,fl=pv;
+    for(let k=0;k<55;k++){const m=(l+h)/2,fm=df(m);if(fl*fm<=0)h=m;else{l=m;fl=fm}}
+    const root=(l+h)/2;if(!roots.some(z=>Math.abs(z-root)<1e-5))roots.push(root);
+   }
+   px=x;pv=v;
+  }
+  let lines=['الدالة: ص = '+f,'المشتقة الأولى: ص′ = '+ds,'المجال المدروس: ['+a+' ، '+b+']'];
+  if(!roots.length)lines.push('لم تُكتشف نقاط حرجة بتغير إشارة المشتقة داخل المجال.');
+  roots.forEach((x,i)=>{const delta=Math.max(1e-5,(b-a)/N*2),before=df(Math.max(a,x-delta)),after=df(Math.min(b,x+delta)),kind=before>0&&after<0?'عظمى محلية':before<0&&after>0?'صغرى محلية':'نقطة حرجة';lines.push('النقطة '+(i+1)+': س ≈ '+x+' ، ص ≈ '+fn(x)+' ('+kind+')')});
+  const mid=(a+b)/2, samples=Array.from({length:201},(_,i)=>a+(b-a)*i/200),vals=samples.map(x=>df(x));
+  let inc=[],dec=[];for(let i=0;i<200;i++){if(vals[i]>=0)inc.push([samples[i],samples[i+1]]);else dec.push([samples[i],samples[i+1]])}
+  lines.push('ملاحظة: فترات التزايد والتناقص تُستدل من إشارة المشتقة عددياً، وقد تكون النتائج تقريبية.');
+  o.textContent=lines.join('\\n');
+ }catch(e){o.textContent='تعذر التحليل: '+e.message}
+}
+
 function pm(){return $('matrix').value.trim().split(';').map(r=>r.split(',').map(Number))}function mop(op){try{let m=pm(),v=op==='det'?math.det(m):op==='inv'?math.inv(m):math.transpose(m);$('mout').textContent=math.format(v)}catch(e){$('mout').textContent=e.message}}draw();
 </script></body></html>
